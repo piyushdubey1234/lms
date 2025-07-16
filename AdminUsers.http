@@ -1,0 +1,794 @@
+
+###################################################################################################
+######################################### RESTAURANT USER #########################################
+###################################################################################################
+
+@url = https://fitclub.officemyoffice.com
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaHVuayI6MSwiaXNBZG1pbiI6dHJ1ZSwidXNlck5hbWUiOiJhZG1pbiIsImlhdCI6MTY4MjQxMDc5NCwiZXhwIjoxNjgyNjI2Nzk0fQ.zb9rbumQ2rqicszLJ2ZJOqSHH-yJd9xp6ZfuTEpLQ7I
+
+
+#######Login API
+POST {{url}}/api/dadmin/loginadmin HTTP/1.1
+Content-type: application/json
+
+{
+    "userName":"admin",
+    "password":"123456"
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/loginRest HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+      "email": "user01@mail.com",
+      "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/createRestaurantUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "user02",
+    "mobile": "7894561234",
+    "email": "user02@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getRestaurantUserList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+#######  API
+POST {{url}}/api/dadmin/getAllRestaurantUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateRestaurantUserStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d13dbe226ec184769ca98"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getRestaurantUserById HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642e9f394701c7713b5f7cb2"
+}
+
+#######  API
+POST {{url}}/api/dadmin/updateRestaurantUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d13dbe226ec184769ca98",
+    "name": "Retaurent hgdsjglk",
+    "mobile": "7894561234",
+    "email": "dsghdfhfgdj@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/deleteRestaurantUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d13dbe226ec184769ca98"
+}
+
+
+
+
+###################################################################################################
+######################################### Massage USER #########################################
+###################################################################################################
+
+
+#######  API
+POST {{url}}/api/dadmin/createMassageUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Massage Manager",
+    "mobile": "78945561234",
+    "email": "massageuser2000@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getMassageUserList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+#######  API
+POST {{url}}/api/dadmin/getAllMassageUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateMassageUserStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d197a2fd9311e100d845f"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getMassageUserById HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{   
+    "id": "642d197a2fd9311e100d845f"
+}
+
+#######  API
+POST {{url}}/api/dadmin/updateMassageUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d197a2fd9311e100d845f",
+    "name": "massage hgdsjglk",
+    "mobile": "7894561234",
+    "email": "dsghdfhfgdj@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/deleteMassageUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d197a2fd9311e100d845f"
+}
+
+
+###################################################################################################
+######################################### EMS USER ################################################
+###################################################################################################
+
+
+#######  API
+POST {{url}}/api/dadmin/createEMSUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "EMS Userrqweqr",
+    "mobile": "7894561111",
+    "email": "dddddddddddddd@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getEMSUserList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+#######  API
+POST {{url}}/api/dadmin/getAllEMSUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateEMSUserStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1c0bc0ccb122f65fbb87"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getEMSUserById HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1be9f71f1a22ac5c443c"
+}
+
+#######  API
+POST {{url}}/api/dadmin/updateEMSUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1c0bc0ccb122f65fbb87",
+    "name": "ems hgdsjglk",
+    "mobile": "7894561234",
+    "email": "dsghdfhfgdj@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/deleteEMSUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1c0bc0ccb122f65fbb87"
+}
+
+###################################################################################################
+######################################### VALET USER ##############################################
+###################################################################################################
+
+
+#######  API
+POST {{url}}/api/dadmin/createValetUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "Valet User hufgjkhk",
+    "mobile": "7894561221",
+    "email": "valetusergfjfkhg@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getValetUserList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+#######  API
+POST {{url}}/api/dadmin/getAllValetUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateValetUserStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1e0e3b0ce32732f132eb"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getValetUserById HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1e0e3b0ce32732f132eb"
+}
+
+#######  API
+POST {{url}}/api/dadmin/updateValetUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1e0e3b0ce32732f132eb",
+    "name": "valet hgdsjglk",
+    "mobile": "7894561234",
+    "email": "dsghdfhfgdj@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/deleteValetUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d1e0e3b0ce32732f132eb"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":11,
+    "startingTime":"05:00 PM",
+    "endingTime":"05:20 PM",
+    "className":"ZUMBA"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/deleteClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+   "id": "642558030d75c63da5e268ef"
+}
+
+####### GET ALL CETAGORY API
+POST {{url}}/api/dadmin/getClassesList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateClassesStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d6f4f9a65da5268c3ad49"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d6f4f9a65da5268c3ad49",
+    "slotNo": 1,
+    "startingTime":"05:00 PM",
+    "endingTime":"05:20 PM",
+    "className":"ZUMBA"
+}
+
+
+
+###################################################################################################
+######################################### EMS SLOT ##############################################
+###################################################################################################
+
+
+
+####### CREATE YOGA
+POST https://fitclub.officemyoffice.com/api/dadmin/createEms HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":45,
+    "startingTime":"09:00 AM",
+    "endingTime":"9:20",
+    "price": "100",
+    "calenderId": "641abd6bb48eb13af68508af"
+
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateEms HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id":"641eb518a23a8428bb8e4550",
+    "slotNo":46,
+    "startingTime":"09:00 AM",
+    "endingTime":"9:20",
+    "price": "150",
+    "calenderId": "641abd6bb48eb13af68508af"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/deleteEms HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id":"641eb518a23a8428bb8e455"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateEmsStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id":"641eb518a23a8428bb8e455"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/getEmsList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+
+################################# MASSAGE SLOTTTTTT #########################################
+################################################################################################
+
+
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createMassage HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":41,
+    "startingTime":"09:20 AM",
+    "endingTime":"9:40",
+    "price" : "500"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateMassage HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642fface3a3c7b3613ffcba2",
+    "slotNo":43,
+    "startingTime":"09:20 AM",
+    "endingTime":"9:40",
+     "price" : "500"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/deleteMassage HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642fface3a3c7b3613ffcba"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/updateMassageStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642fface3a3c7b3613ffcba"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/getAllMassage HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/getMassageList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/getAllTypesList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+
+
+#######  API
+POST {{url}}/api/dadmin/createGroupClassUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "name": "GroupClass User13232124",
+    "mobile": "7894561234",
+    "email": "mailto:groupclassuser123123@mail.com",
+    "password": "123456",
+    "image":"dfgfdg"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getGroupClassUserList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+#######  API
+POST {{url}}/api/dadmin/getAllGroupClassUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateGroupClassUserStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433db47f4bc10451ad29bcb"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getGroupClassUserById HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433db47f4bc10451ad29bcb"
+}
+
+#######  API
+POST {{url}}/api/dadmin/updateGroupClassUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433db47f4bc10451ad29bcb",
+    "name": "GroupClassUser hgdsjglk",
+    "mobile": "7894561234",
+    "email": "mailto:dsghdfhfgdj@mail.com",
+    "password": "123456"
+}
+
+#######  API
+POST {{url}}/api/dadmin/deleteGroupClassUser HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433db47f4bc10451ad29bcb"
+}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/getUserProfile HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "643485051d03f36b8556c1d9"
+}
+
+#######  API
+POST {{url}}/api/dadmin/getMassageSlotBookingByUserId HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "userId": "642d5bd16dc82d412941201c"
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/AddUserBalance HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433eedb665f5963f58bed83",
+    "balance": 500
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/deductUserBalance HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6433eedb665f5963f58bed83",
+    "amount": 10
+}
+
+
+### Term and condition API 
+POST {{url}}/api/vatet/uploadImage HTTP/1.1
+Content-type: application/json
+Authorization: {{token}}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/createGroupClassCategory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "categoryType": "Zumba",
+    "dayName": "Thursday",
+    "slug": 2
+}
+
+#######  API
+POST {{url}}/api/dadmin/getGroupClassCategoryList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/updateGroupClassCategory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "6437b025304b0935564096c3",
+    "categoryType": "Zumba",
+    "dayName": "Thursday",
+    "slug": 2
+}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/getGroupClassCategoryList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/getAllGroupClassCategory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/updateGroupClassCategoryStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "64346ab25c78be8a39012473"
+}
+
+
+#######  API
+POST {{url}}/api/dadmin/deleteGroupClassCategory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "64346ab25c78be8a39012473"
+}
+
+
+####### CREATE Classes
+POST {{url}}/api/dadmin/createClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "groupClassCategoryId": "6437b025304b0935564096c3",
+    "slotNo": 1,
+    "startingTime": "11:00 PM",
+    "endingTime": "12:00 PM",
+    "limit": 20
+} 
+
+####### CREATE Classes
+POST {{url}}/api/dadmin/updateClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d6f4f9a65da5268c3ad49",
+    "groupClassCategoryId": "6437b025304b0935564096c3",
+    "slotNo": 1,
+    "startingTime": "11:00 PM",
+    "endingTime": "12:00 PM",
+    "limit": 20
+}
+
+####### CREATE Classes
+POST {{url}}/api/dadmin/updateClassesStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "642d6f4f9a65da5268c3ad49"
+}
+
+####### CREATE Classes
+POST {{url}}/api/dadmin/deleteClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+   "id": "642558030d75c63da5e268ef"
+}
+
+####### GET ALL CETAGORY API
+POST {{url}}/api/dadmin/getClassesList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+#######  API
+POST {{url}}/api/dadmin/getShowEmsBookSlotList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "currentDate":0,
+    "nextDate":0
+}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/onlyBookingClassSlotAdmin  HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotId": "643d28ca9a72030a9a7df254",
+    "calenderData": "2023-04-20"
+}
+
+
+
+#######  API
+POST {{url}}/api/dadmin/getTotalUsersCount HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}

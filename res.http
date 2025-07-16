@@ -1,0 +1,197 @@
+#####*****###################@@@##%%%#####139.162.218.18######$$$$$$$$$$$$$$$$$$$###############&&&&&&&&&&&&&
+# @url = http://localhost:6020
+# @url = https://fitclub.jamsara.com
+@url = https://fitclub.officemyoffice.com
+# @url=http://localhost:6020
+
+# @url=http://139.162.218.18:9002
+
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjaHVuayI6MSwiaXNBZG1pbiI6dHJ1ZSwidXNlck5hbWUiOiJhZG1pbiIsImlhdCI6MTY4MTA2MDg4NiwiZXhwIjoxNjgxMjc2ODg2fQ.fyXABv8Gs7beWSmAC_7IA0pousdh-nImx2x6NtTdj9I
+#######Login API
+POST {{url}}/api/dadmin/loginadmin HTTP/1.1
+Content-type: application/json
+
+{
+    "userName":"admin",
+    "password":"123456"
+}
+
+#######getUserlist API
+POST {{url}}/api/dadmin/registerUserAdmin HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+      "email": "mailto:manager@gmail.com",
+      "name": "manager",
+      "phoneNumber": 1234567890 ,
+      "gender": "MALE",
+      "type": "MANAGER",
+      "country": "india",
+      "password": "123"
+}
+
+
+#######getUserlist API
+POST {{url}}/api/dadmin/getuserlist HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+####### CREATE CETAGORY
+POST {{url}}/api/dadmin/createCetagory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+      "categoryName": "",
+      "age": 22
+}
+
+
+####### GET CETAGORY
+POST {{url}}/api/dadmin/getCetagoryList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+####### GET ALL CETAGORY API
+POST {{url}}/api/dadmin/getAllCetagor HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+
+
+
+####### UPDATE CETAGORY API
+POST {{url}}/api/dadmin/updateCetagory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "641aa2b3cfeca50d3aa938cf",
+    "categoryName": "hello",
+    "age": 33
+}
+
+####### DELETE CETAGORY
+POST {{url}}/api/dadmin/deleteCetagory HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "641ae34af52b4109eab49ec2"
+}
+
+
+####### UPDATE CETAGORY STATUS
+POST {{url}}/api/dadmin/updateCetagoryStatus HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "id": "641aa2b3cfeca50d3aa938cf"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createEms HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":40,
+    "startingTime":"09:00 AM",
+    "endingTime":"9:20"
+}
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createMassage HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":40,
+    "startingTime":"09:20 AM",
+    "endingTime":"9:40"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createParking HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+        "userId": "641bf528596ec8696a4e5563",
+        "valetId": "641c12fc33b4164c33a15325"
+}
+
+
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/createClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "slotNo":11,
+    "startingTime":"05:00 PM",
+    "endingTime":"05:20 PM",
+    "className":"ZUMBA"
+}
+
+####### CREATE YOGA
+POST {{url}}/api/dadmin/deleteClasses HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+   "id": "642558030d75c63da5e268ef"
+}
+
+####### GET ALL CETAGORY API
+POST {{url}}/api/dadmin/getClassesList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+#######  API
+POST {{url}}/api/dadmin/getParkingList HTTP/1.1
+Content-type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "keyWord": "",
+    "pageNo": 1,
+    "size": 10
+}
+
+
+
+
+#######  API
+POST {{url}}/api/v1/login HTTP/1.1
+Content-type: application/json
+
+{
+    "mobile" : "7412589630",
+    "password": "123456"
+}
+
+
+#######  API
+POST {{url}}/api/v1/getUserMassageType HTTP/1.1
+Content-type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NDM5MWMxNjEzMDRiODM0MDZmMmZiNDUiLCJpYXQiOjE2ODE0NjYyOTd9.38Z-Ay0zy6Q_4bu9yD_acy982GWTr4eefkO6mxsQzSA
+
