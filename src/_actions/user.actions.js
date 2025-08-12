@@ -5,6 +5,7 @@ import { toast } from 'react-toastify';
 
 
 export const userActions = {
+    
     getAllSport,
     getAllSeries,
     getAllMatch,
@@ -64,7 +65,28 @@ export const userActions = {
     getUserListIsDisable,
     createFollowUp,
     changePassword,
+    register
 };
+
+function register(user, props) {
+  return dispatch => {
+    userService.register(user).then(
+      response => {
+        if (!response.error) {
+          alert("✅ User registered successfully!");
+          props.history.push('/login');
+        } else {
+          alert(response.message || "❌ Registration failed!");
+        }
+      },
+      error => {
+        alert("🚫 Server error during registration!");
+        console.error("Register Error:", error);
+      }
+    );
+  };
+}
+ 
 
 function uploadImageClear() {
     return dispatch => {
@@ -1303,26 +1325,49 @@ function loginToThisAccount(data) {
 }
 
 
+// function getProfile(data) {
+//     // console.log("data m kya aa rha h::action:::", data);
+//     return dispatch => {
+//         dispatch(request());
+//         userService.getProfile(data)
+//             .then(
+//                 users => {
+//                     // console.log("$$$$$$$$$$$ getProfile $$$$ action:", users);
+//                     dispatch(success(users));
+//                 },
+//                 error => {
+//                     dispatch(alertActions.error(error));
+//                     dispatch(failure(error))
+//                 }
+//             );
+//     };
+//     function request() { return { type: userConstants.GET_PROFILE_REQUEST } }
+//     function success(users) { return { type: userConstants.GET_PROFILE_SUCCESS, users } }
+//     function failure(error) { return { type: userConstants.GET_PROFILE_FAILURE, error } }
+// }
+
 function getProfile(data) {
-    // console.log("data m kya aa rha h::action:::", data);
     return dispatch => {
         dispatch(request());
-        userService.getProfile(data)
+        return userService.getProfile(data)  // ⬅️ return this promise chain
             .then(
                 users => {
-                    // console.log("$$$$$$$$$$$ getProfile $$$$ action:", users);
                     dispatch(success(users));
+                    return users;  // ⬅️ return data to the caller
                 },
                 error => {
                     dispatch(alertActions.error(error));
-                    dispatch(failure(error))
+                    dispatch(failure(error));
+                    throw error; // ⬅️ rethrow to handle in caller
                 }
             );
     };
+
     function request() { return { type: userConstants.GET_PROFILE_REQUEST } }
     function success(users) { return { type: userConstants.GET_PROFILE_SUCCESS, users } }
     function failure(error) { return { type: userConstants.GET_PROFILE_FAILURE, error } }
 }
+
 
 
 function getUserListIsDisable(data) {
@@ -1337,7 +1382,7 @@ function getUserListIsDisable(data) {
                 },
                 error => {
                     dispatch(alertActions.error(error));
-                    dispatch(failure(error))
+                    dispatch(failure(error))                                                                                                                                                                                                                                                                                                                                                    
                 }
             );
     };

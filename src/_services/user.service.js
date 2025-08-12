@@ -62,8 +62,17 @@ export const userService = {
     createFollowUp,
     deleteFollowUp,
     updateCategoryStatus,
-    changePassword
+    changePassword,
+    register
 };
+
+function register(user) {
+  return fetch(CONST.BACKEND_URL + `/register`,  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(user)
+  }).then(res => res.json());
+}
 
 function updateCategoryStatus(data) {
     let header = new Headers({

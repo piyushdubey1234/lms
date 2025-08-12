@@ -1,73 +1,124 @@
 import React from "react";
-import { CgLogIn } from 'react-icons/cg';
-import { DemoContainer } from '@mui/x-date-pickers/internals/demo';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { DateTimePicker } from '@mui/x-date-pickers/DateTimePicker';
-import moment from 'moment';
-
+ 
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import moment from "moment";
+ 
 export default function AddFollowUpModal(props) {
-
-  let { followUpModal, handleFollowUpHideModal, errorsFollowUp, inputChangeFollowUp, createFollowUp, fieldsFollowUp, dateAndTimeValue, setDateAndTimeValue } = props;
-
+  let {
+    followUpModal,
+    handleFollowUpHideModal,
+    errorsFollowUp,
+    inputChangeFollowUp,
+    createFollowUp,
+    fieldsFollowUp,
+    dateAndTimeValue,
+    setDateAndTimeValue,
+  } = props;
+ 
   return (
-
-
-    <div className={followUpModal ? "fixed w-full lg:left-24 left-0 h-full inset-0 z-40 overflow-hidden mt-0 flex justify-center items-center overflow-y-auto bg-black/40 md:p-0 p-1" : "hidden"} style={{ marginTop: '0rem', }}  >
-      <div className="animate__animated animate__fadeInDown animate__faster bg-[#f8f8fb] md:w-[38rem] w-full mx-auto rounded shadow-lg overflow-y-auto mt-2">
-        <div className="flex items-center justify-between p-6 py-2 bg-blue-500 border-b">
-          <p className="text-[16px] font-medium text-white uppercase">Add Follow Up</p>
-          <div className="rounded-full cursor-pointer modal-close ">
-            <svg onClick={() => handleFollowUpHideModal()} className="fill-current text-white/60 hover:text-white/100 " xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 18 18">
-              <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z">
-              </path>
+    <div
+      className={`${
+        followUpModal
+          ? "fixed inset-0 z-50 flex items-center justify-center"
+          : "hidden"
+      } bg-black/50`}
+    >
+      <div className="animate__animated animate__fadeInDown animate__faster bg-white md:w-[38rem] w-full mx-auto rounded shadow-lg overflow-y-auto mt-2">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-4">
+          <h2 className="text-[16px] font-medium text-black">Add Follow Up</h2>
+          <div className="rounded-full cursor-pointer modal-close">
+            <svg
+              onClick={() => handleFollowUpHideModal()}
+              className="fill-current text-black hover:text-black"
+              xmlns="http://www.w3.org/2000/svg"
+              width={18}
+              height={18}
+              viewBox="0 0 18 18"
+            >
+              <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
             </svg>
           </div>
         </div>
-
-        <div className="p-4">
-
-          <form autoComplete="off" className="p-4 space-y-4 capitalize border border-gray-300 ">
-            <div className="w-full">
-              <label className="block text-xs font-medium text-gray-500 md:text-left" for="username">Comment :</label>
-              <input className={`w-full p-2 mt-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 ring-gray-500   ${errorsFollowUp && !errorsFollowUp["comment"] ? "border  placeholder-gray-500" : "border  border-red-500 "}`}
-                id="comment" name="comment" placeholder="Comment..." value={fieldsFollowUp && fieldsFollowUp.comment ? fieldsFollowUp.comment : ""} type="text" onChange={inputChangeFollowUp} />
-              {errorsFollowUp && errorsFollowUp["comment"] ?
-                <div className="text-xs text-red-500 invalid-feedback">
-                  {errorsFollowUp["comment"]}
-                </div>
-                : null}
-            </div>
-            <div className="w-full">
-              <label className="block text-xs font-medium text-gray-500 md:text-left" for="reminderDate">reminderDate :</label>
-              <div>
-                <LocalizationProvider dateAdapter={AdapterDayjs}>
-                  <DemoContainer components={['DateTimePicker']}>
-                    <DateTimePicker label="Basic date time picker"
-
-                      value={dateAndTimeValue}
-                      onChange={(newValue) => setDateAndTimeValue(newValue)}
-                    />
-                  </DemoContainer>
-                </LocalizationProvider>
+ 
+        {/* Body */}
+        <div className="p-4 space-y-5">
+          {/* Comment Input */}
+          <div className="w-full">
+            <label
+              className="block text-sm font-medium text-black mb-1"
+              htmlFor="comment"
+            >
+              Comment:
+            </label>
+            <input
+              className={`w-full p-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 ring-gray-500 ${
+                errorsFollowUp && errorsFollowUp["comment"]
+                  ? "border-red-500"
+                  : ""
+              }`}
+              id="comment"
+              name="comment"
+              placeholder="Enter comment..."
+              value={fieldsFollowUp?.comment || ""}
+              type="text"
+              onChange={inputChangeFollowUp}
+            />
+            {errorsFollowUp && errorsFollowUp["comment"] && (
+              <div className="text-xs text-red-500 mt-1">
+                {errorsFollowUp["comment"]}
               </div>
-            </div>
-            {/* btns */}
-            <div className="flex justify-end pt-10 space-x-4">
-              <button className="bg-blue-500  transition duration-150 text-white text-[.8125rem]  px-3 py-2 rounded-[.25rem] flex items-center hover:bg-[#f14646] " type="button"
-                onClick={createFollowUp}
-              >Submit
-                <CgLogIn size={18} className="ml-2" />
-              </button>
-            </div>
-
-          </form>
-
+            )}
+          </div>
+ 
+          {/* DateTime Picker */}
+          <div className="w-full">
+            <label
+              className="block text-sm font-medium text-black mb-1"
+              htmlFor="reminderDate"
+            >
+              Date:
+            </label>
+            <LocalizationProvider dateAdapter={AdapterDayjs}>
+              <DemoContainer components={["DateTimePicker"]}>
+                <DateTimePicker
+                  slotProps={{
+                    textField: {
+                      variant: "outlined",
+                      size: "small",
+                      fullWidth: true,
+                      placeholder: "Select Date & Time",
+                      InputProps: {
+                        readOnly: true, // prevents manual typing
+                      },
+                    },
+                  }}
+                  value={dateAndTimeValue}
+                  onChange={(newValue) => setDateAndTimeValue(newValue)}
+                  disablePast
+                  ampm={true} // shows AM/PM selector
+                />
+              </DemoContainer>
+            </LocalizationProvider>
+          </div>
+ 
+          {/* Submit Button */}
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={createFollowUp}
+              className="bg-[#0A22A8] text-white px-6 py-2 rounded hover:bg-blue-700 flex items-center"
+            >
+              Submit
+            </button>
+          </div>
         </div>
-        {/*Footer*/}
-
-      </div >
-    </div >
-
+      </div>
+    </div>
   );
 }
+ 
+ 

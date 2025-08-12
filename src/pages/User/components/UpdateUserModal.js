@@ -1,80 +1,122 @@
 import React from "react";
-import { CgLogIn } from 'react-icons/cg';
-
-
-
+ 
 export default function UpdateUserModal(props) {
-
-  let { UpdateUserModal, handleUpdateUserModalClose, errorsUserUpdate, inputChangeUpdateUser, updateUserSubmit, fieldsUserUpdate } = props;
-
+  const {
+    UpdateUserModal,
+    handleUpdateUserModalClose,
+    errorsUserUpdate,
+    inputChangeUpdateUser,
+    updateUserSubmit,
+    fieldsUserUpdate,
+  } = props;
+ 
   return (
-    <div className={UpdateUserModal ? "fixed w-full lg:left-24 left-0 h-full inset-0 z-40 overflow-hidden mt-0 flex justify-center items-center overflow-y-auto bg-black/40 md:p-0 p-1" : "hidden"} style={{ marginTop: '0rem', }}  >
-      <div className="animate__animated animate__fadeInDown animate__faster bg-[#f8f8fb] md:w-[38rem] w-full mx-auto rounded shadow-lg overflow-y-auto mt-2">
-        <div className="flex items-center justify-between p-6 py-2 bg-blue-500 border-b">
-          <p className="text-[16px] font-medium text-white uppercase">Update User</p>
-          <div className="rounded-full cursor-pointer modal-close ">
-            <svg onClick={() => handleUpdateUserModalClose()} className="fill-current text-white/60 hover:text-white/100 " xmlns="http://www.w3.org/2000/svg" width={18} height={18} viewBox="0 0 18 18">
-              <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z">
-              </path>
+    <div
+      className={
+        UpdateUserModal
+          ? "fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+          : "hidden"
+      }
+    >
+      <div className="bg-white rounded-lg shadow-lg w-full max-w-2xl p-6 relative">
+        {/* Header */}
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-lg font-semibold text-gray-900">Update User</h2>
+          <button onClick={handleUpdateUserModalClose}>
+            <svg
+              className="w-5 h-5 text-gray-800"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                clipRule="evenodd"
+              />
             </svg>
+          </button>
+        </div>
+ 
+        {/* Form */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Name */}
+          <div>
+            <label className="block text-sm font-medium text-gray-600">
+              Name
+            </label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter name"
+              value={fieldsUserUpdate?.name || ""}
+              onChange={inputChangeUpdateUser}
+              className={`mt-1 w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-500 ${
+                errorsUserUpdate?.name ? "border-red-500" : "border-gray-300"
+              }`}
+            />
+            {errorsUserUpdate?.name && (
+              <p className="text-xs text-red-500 mt-1">
+                {errorsUserUpdate.name}
+              </p>
+            )}
+          </div>
+ 
+          {/* Email */}
+          <div>
+            <label className="block text-sm font-medium text-gray-600">
+              Email
+            </label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter email"
+              value={fieldsUserUpdate?.email || ""}
+              onChange={inputChangeUpdateUser}
+              className={`mt-1 w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-500 ${
+                errorsUserUpdate?.email ? "border-red-500" : "border-gray-300"
+              }`}
+            />
+            {errorsUserUpdate?.email && (
+              <p className="text-xs text-red-500 mt-1">
+                {errorsUserUpdate.email}
+              </p>
+            )}
+          </div>
+ 
+          {/* Mobile No */}
+          <div>
+            <label className="block text-sm font-medium text-gray-600">
+              Mobile No
+            </label>
+            <input
+              type="text"
+              name="mobNo"
+              placeholder="Enter mobile number"
+              value={fieldsUserUpdate?.mobNo || ""}
+              onChange={inputChangeUpdateUser}
+              className={`mt-1 w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-gray-500 ${
+                errorsUserUpdate?.mobNo ? "border-red-500" : "border-gray-300"
+              }`}
+            />
+            {errorsUserUpdate?.mobNo && (
+              <p className="text-xs text-red-500 mt-1">
+                {errorsUserUpdate.mobNo}
+              </p>
+            )}
           </div>
         </div>
-
-        <div className="p-4">
-          <button className="text-base text-gray-600 p-4 py-2 border border-gray-300 border-b-transparent bg-white -mb-0.5 font-bold">
-            Update {fieldsUserUpdate.name}
+ 
+        {/* Submit Button */}
+        <div className="flex justify-end mt-6">
+          <button
+            onClick={updateUserSubmit}
+            className="bg-[#0A22A8] hover:bg-blue-700 text-white px-6 py-2 text-sm transition duration-200">
+            Submit
           </button>
-          <form autoComplete="off" className="p-4 space-y-4 capitalize border border-gray-300 ">
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <div className="w-full">
-                <label className="block text-xs font-medium text-gray-500 md:text-left" for="username">Name :</label>
-                <input className={`w-full p-2 mt-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 ring-gray-500   ${errorsUserUpdate && !errorsUserUpdate["name"] ? "border  placeholder-gray-500" : "border  border-red-500 "}`}
-                  id="name" name="name" placeholder="Title" value={fieldsUserUpdate && fieldsUserUpdate.name ? fieldsUserUpdate.name : null} type="text" onChange={inputChangeUpdateUser} />
-                {errorsUserUpdate && errorsUserUpdate["name"] ?
-                  <div className="text-xs text-red-500">
-                    {errorsUserUpdate["name"]}
-                  </div>
-                  : null}
-              </div>
-
-              <div className="w-full">
-                <label className="block text-xs font-medium text-gray-500 md:text-left" for="username">Email :</label>
-                <input className={` w-full p-2 mt-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 ring-gray-500  ${errorsUserUpdate && !errorsUserUpdate["email"] ? "border  placeholder-gray-500" : "border  border-red-500 "}`}
-                  id="email" name="email" placeholder="email" value={fieldsUserUpdate && fieldsUserUpdate.email ? fieldsUserUpdate.email : null} type="email" onChange={inputChangeUpdateUser} />
-                {errorsUserUpdate && errorsUserUpdate["email"] ?
-                  <div className="text-xs text-red-500">
-                    {errorsUserUpdate["email"]}
-                  </div>
-                  : null}
-              </div>
-
-              <div className="w-full">
-                <label className="block text-xs font-medium text-gray-500 md:text-left" for="username">Mobile No:</label>
-                <input className={` w-full p-2 mt-1 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 ring-gray-500  ${errorsUserUpdate && !errorsUserUpdate["mobNo"] ? "border  placeholder-gray-500" : "border  border-red-500 "}`}
-                  id="mobNo" name="mobNo" placeholder="Mobile Number" value={fieldsUserUpdate && fieldsUserUpdate.mobNo ? fieldsUserUpdate.mobNo : null} type="text" onChange={inputChangeUpdateUser} />
-                {errorsUserUpdate && errorsUserUpdate["mobNo"] ?
-                  <div className="text-xs text-red-500">
-                    {errorsUserUpdate["mobNo"]}
-                  </div>
-                  : null}
-              </div>
-            </div>
-            {/* btns */}
-            <div className="flex justify-end pt-10 space-x-4">
-              <button className="bg-blue-500  transition duration-150 text-white text-[.8125rem]  px-3 py-2 rounded-[.25rem] flex items-center hover:bg-[#f14646] " type="button"
-                onClick={updateUserSubmit}
-              >Submit
-                <CgLogIn size={18} className="ml-2" />
-              </button>
-            </div>
-
-          </form>
-
         </div>
-        {/*Footer*/}
-
-      </div >
-    </div >
-
+      </div>
+    </div>
   );
 }
+ 
+ 

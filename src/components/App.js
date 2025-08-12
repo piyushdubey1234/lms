@@ -4,10 +4,13 @@ import {withRouter} from 'react-router';
 import env from "@beam-australia/react-env";
 
 import Layout from "./Layout";
-
 import Error from "../pages/error";
 import Login from "../pages/login";
+
 import NetworkDetector from '../components/Hoc/NetworkDetector';
+import signup from "../pages/signUp/signup";
+import ForgetPassword from "../pages/login/ForgetPassword";
+import VerifyOtp from "../pages/login/VerifyOtp";
 
 
 
@@ -27,6 +30,9 @@ import NetworkDetector from '../components/Hoc/NetworkDetector';
         />
         <PrivateRoute path="/app" component={withRouter(Layout)} />
         <PublicRoute path="/login" component={withRouter(Login)} />
+        <PublicRoute path="/signup" component={withRouter(signup)} />
+        <PublicRoute path="/forget-password" component={withRouter(ForgetPassword)} />
+        <PublicRoute path="/verify-otp" component={withRouter(VerifyOtp)} />
         <Route component={Error} />
       </Switch>
     </HashRouter>

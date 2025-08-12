@@ -8,18 +8,13 @@ import AddCategoryModal from "./components/AddCategoryModal";
 import UpdateCategoryModal from "./components/UpdateCategoryModal";
 import { isMobile } from "react-device-detect";
 import { confirmAlert } from 'react-confirm-alert';
-import 'react-confirm-alert/src/react-confirm-alert.css'; // Import css
-import { BiSearch } from "react-icons/bi";
-import { MdAdd } from "react-icons/md";
-// import { BiDetail } from "react-icons/bi";
-import moment from "moment";
-import { MdOutlineEdit } from "react-icons/md";
+import 'react-confirm-alert/src/react-confirm-alert.css';
+import { BiSearch, BiArrowBack } from "react-icons/bi";
+import { MdAdd, MdOutlineEdit } from "react-icons/md";
 import { FaRegTrashAlt } from "react-icons/fa";
-import { BiArrowBack } from "react-icons/bi";
-
-// import { GrAddCircle } from "react-icons/gr";
-import './style.css'
-
+import moment from "moment";
+import { MdEdit , MdDelete } from "react-icons/md";
+ 
 class Category extends Component {
   constructor(props) {
     super(props);
@@ -27,400 +22,246 @@ class Category extends Component {
       fieldsQuote: {},
       errorsQuote: {},
       fieldsUserUpdate: {},
-      fieldsUserPasswordUpdate: {},
       errorsUpdateQuote: {},
-      errorsUpdatePassword: {},
-      viewRowData: {},
-      addQuoteModal: false,
-      moreDetailsCreateModal: false,
-      updateCategoryModal: false,
-      loginToThisAccountModal: false,
-      addCategoryModal: false,
-      creditpasswordOpenModal: false,
-      followUpModal: false,
-      fieldsUser: {},
-      errorsUpdate: {},
-
-      balance: '',
+      keyWord: '',
       offset: 0,
       size: 10,
       pageNo: 1,
-      keyWord: '',
-    }
+      addCategoryModal: false,
+      updateCategoryModal: false
+    };
   }
+ 
   componentDidMount() {
-    let reqData = {
-      "keyWord": this.state.keyWord,
-      "pageNo": this.state.pageNo,
-      "size": this.state.size
-    }
-    this.props.dispatch(userActions.getCategoryList(reqData));
+    this.fetchCategories();
   }
-
-  static getDerivedStateFromProps(nextProps, prevState) {
-    if (nextProps.users.addUserSuccess) {
-      return {
-        ...nextProps,
-        fieldsUserUpdate: {},
-        fieldsUserPasswordUpdate: {},
-        errorsUpdateQuote: {},
-        fieldsQuote: {},
-        errorsQuote: {},
-        errorsUpdatePassword: {},
-        updateCategoryModal: false,
-        creditpasswordOpenModal: false,
-        addCategoryModal: false,
-        addQuoteModal: false,
-        followUpModal: false,
-        fieldsUser: {},
-        errorsUpdateQuoteAdd: {},
-        errorsUpdate: {},
-        AddBalanceModal: false,
-        DeductBalanceModal: false,
-        balance: '',
-        idParam: '',
-        fieldsUserdeduct: ''
-
-      }
-    } else {
-      return {
-        ...nextProps,
-
-      }
-    }
-  }
-
-  handlePageClick = (data) => {
-    console.log("data  ", data);
-    let offset = Math.ceil(data.selected * this.state.size);
-    this.setState({ offset: offset, page: data.selected });
-    let datatemp = {
-      "keyWord": this.state.keyWord,
-      "pageNo": data.selected + 1,
-      "size": this.state.size
-    }
-    this.props.dispatch(userActions.getCategoryList(datatemp));
-    // this.props.dispatch(userActions.getLeadList(datatemp));
-  }
-
-  handleSearch = (event) => {
-    event.preventDefault();
-    let { value } = event.target;
-    this.setState({ keyWord: value, offset: 0 });
-    let data = {
-      "keyWord": value,
-      "pageNo": this.state.pageNo,
-      "size": this.state.size
-    }
+ 
+  fetchCategories = () => {
+    const { keyWord, pageNo, size } = this.state;
+    const data = { keyWord, pageNo, size };
     this.props.dispatch(userActions.getCategoryList(data));
   }
-
-  updateCategoryStatus = (data) => {
-    let datatemp = {
-      "id": data.id,
-    }
-    let paginationdata = {
-      "keyWord": this.state.keyWord,
-      "pageNo": this.state.pageNo,
-      "size": this.state.size
-    }
-    confirmAlert({
-
-
-      title: 'Confirm to change status Category?',
-      message: `Are you sure to change status of ${data.name} Category?`,
-      buttons: [
-        {
-          label: 'Yes',
-          onClick: () => this.props.dispatch(userActions.updateCategoryStatus(datatemp, paginationdata))
-        },
-        {
-          label: 'No'
-        }
-      ]
-    });
+ 
+  handleSearch = (e) => {
+    this.setState({ keyWord: e.target.value, pageNo: 1 }, this.fetchCategories);
   }
-
-  deleteCategory = (data) => {
-    let datatemp = {
-      "id": data.id,
-    }
-    let paginationData = {
-      "keyWord": this.state.keyWord,
-      "pageNo": this.state.pageNo,
-      "size": this.state.size
-    }
-
-    confirmAlert({
-
-      title: 'Confirm to Delete?',
-      message: `Are you sure to delete ${data.name} Category?`,
-      buttons: [
-        {
-          label: 'Yes',
-          onClick: () => this.props.dispatch(userActions.deleteCategory(datatemp, paginationData))
-        },
-        {
-          label: 'No'
-        }
-      ]
-    });
+ 
+  handlePageClick = (data) => {
+    this.setState({ pageNo: data.selected + 1 }, this.fetchCategories);
   }
-
-  handleUpdateCategoryModal = (data) => {
-    this.setState({ updateCategoryModal: true, fieldsUserUpdate: data });
-  }
-
-  handleUpdateCategoryModalClose = () => {
-    this.setState({ updateCategoryModal: false });
-  }
-
+ 
+  handleAddCategoryModal = () => this.setState({ addCategoryModal: true });
+  handleAddCategoryModalClose = () => this.setState({ addCategoryModal: false, fieldsQuote: {}, errorsQuote: {} });
+ 
+  handleUpdateCategoryModal = (data) => this.setState({ updateCategoryModal: true, fieldsUserUpdate: data });
+  handleUpdateCategoryModalClose = () => this.setState({ updateCategoryModal: false });
+ 
   inputAddUserChange = (e) => {
-    e.preventDefault();
-    let { name, value } = e.target;
-    let fieldsQuote = this.state.fieldsQuote;
-    let errorsQuote = this.state.errorsQuote;
-    fieldsQuote[name] = value;
-    console.log(name, value);
-    errorsQuote[name] = "";
-    this.setState({ fieldsQuote, errorsQuote });
+    const { name, value } = e.target;
+    this.setState(prev => ({
+      fieldsQuote: { ...prev.fieldsQuote, [name]: value },
+      errorsQuote: { ...prev.errorsQuote, [name]: '' }
+    }));
   }
-
+ 
   inputChangeUpdateUser = (e) => {
-    e.preventDefault();
-    let { name, value } = e.target;
-    let fieldsUserUpdate = this.state.fieldsUserUpdate;
-    let errorsUpdateQuote = this.state.errorsUpdateQuote;
-    fieldsUserUpdate[name] = value;
-    errorsUpdateQuote[name] = "";
-    this.setState({ fieldsUserUpdate, errorsUpdateQuote });
+    const { name, value } = e.target;
+    this.setState(prev => ({
+      fieldsUserUpdate: { ...prev.fieldsUserUpdate, [name]: value },
+      errorsUpdateQuote: { ...prev.errorsUpdateQuote, [name]: '' }
+    }));
   }
-
+ 
+  validateFields = (fields, requiredFields) => {
+    let isValid = true;
+    const errors = {};
+    requiredFields.forEach(field => {
+      if (!fields[field]) {
+        errors[field] = 'Cannot be empty';
+        isValid = false;
+      }
+    });
+    return [isValid, errors];
+  }
+ 
   createCategorySubmit = () => {
-    if (this.handleValidationAddUser()) {
-      let reqData = {
-        "name": this.state.fieldsQuote.name
-      }
-      this.props.dispatch(userActions.createCategory(reqData));
-    }
+    const [valid, errors] = this.validateFields(this.state.fieldsQuote, ['name']);
+    if (!valid) return this.setState({ errorsQuote: errors });
+    const reqData = { name: this.state.fieldsQuote.name };
+    this.props.dispatch(userActions.createCategory(reqData));
   }
-
-  handleValidationAddUser = () => {
-    let fieldsQuote = this.state.fieldsQuote;
-    let errorsQuote = {};
-    let formIsValid = true;
-
-    //name
-    if (!fieldsQuote["name"] || fieldsQuote["name"] === "") {
-      formIsValid = false;
-      errorsQuote["name"] = "Name cannot be empty";
-    }
-
-    console.log('errorsUpdateQuoteerrorsUpdateQuoteerrorsUpdateQuote', errorsQuote);
-    this.setState({ errorsQuote: errorsQuote });
-    return formIsValid;
-  }
-
+ 
   updateCategory = () => {
-    if (this.handleValidationUpdateUser()) {
-      let reqData = {
-        "id": this.state.fieldsUserUpdate.id,
-        "name": this.state.fieldsUserUpdate.name
-      }
-      let paginationData = {
-        "keyWord": this.state.keyWord,
-        "pageNo": this.state.pageNo,
-        "size": this.state.size
-      }
-
-      this.props.dispatch(userActions.updateCategory(reqData, paginationData));
-    }
-
+    const [valid, errors] = this.validateFields(this.state.fieldsUserUpdate, ['name']);
+    if (!valid) return this.setState({ errorsUpdateQuote: errors });
+    const reqData = {
+      id: this.state.fieldsUserUpdate.id,
+      name: this.state.fieldsUserUpdate.name
+    };
+    const pagination = {
+      keyWord: this.state.keyWord,
+      pageNo: this.state.pageNo,
+      size: this.state.size
+    };
+    this.props.dispatch(userActions.updateCategory(reqData, pagination));
   }
-
-  handleValidationUpdateUser = () => {
-    let fieldsUserUpdate = this.state.fieldsUserUpdate;
-    let errorsUpdateQuote = {};
-    let formIsValid = true;
-
-    //name
-    if (!fieldsUserUpdate["name"] || fieldsUserUpdate["name"] === "") {
-      formIsValid = false;
-      errorsUpdateQuote["name"] = "Name cannot be empty";
-    }
-
-    console.log("errorsUpdateQuoteerrorsUpdateQuoteerrorsUpdateQuote", errorsUpdateQuote);
-    this.setState({ errorsUpdateQuote: errorsUpdateQuote });
-    return formIsValid;
+ 
+  updateCategoryStatus = (data) => {
+    const datatemp = { id: data.id };
+    const pagination = {
+      keyWord: this.state.keyWord,
+      pageNo: this.state.pageNo,
+      size: this.state.size
+    };
+    confirmAlert({
+      title: 'Confirm to change status?',
+      message: `Are you sure to change status of ${data.name}?`,
+      buttons: [
+        {
+          label: 'Yes',
+          onClick: () => this.props.dispatch(userActions.updateCategoryStatus(datatemp, pagination))
+        },
+        { label: 'No' }
+      ]
+    });
   }
-
-
-  handleAddCategoryModal = () => {
-    this.setState({ addCategoryModal: true, })
+ 
+  deleteCategory = (data) => {
+    const datatemp = { id: data.id };
+    const pagination = {
+      keyWord: this.state.keyWord,
+      pageNo: this.state.pageNo,
+      size: this.state.size
+    };
+    confirmAlert({
+      title: 'Confirm to delete?',
+      message: `Are you sure to delete ${data.name}?`,
+      buttons: [
+        {
+          label: 'Yes',
+          onClick: () => this.props.dispatch(userActions.deleteCategory(datatemp, pagination))
+        },
+        { label: 'No' }
+      ]
+    });
   }
-
-  handleAddCategoryModalClose = () => {
-    this.setState({ addCategoryModal: false })
-  }
-
-  handleGoBack = () => {
-    this.props.history.goBack();
-  };
-
-
+ 
   render() {
-
-    let { users } = this.props;
-    let {
-      //  filesDetails,
-        leadItems, leadTotal, loading } = users;
-
+    const { users } = this.props;
+    const { leadItems = [], leadTotal = 0, loading } = users;
+ 
     return (
-
-      <>
-        <div>
-          <LoadingOverlay
-            active={loading}
-            className="temp001"
-            spinner
-            text='Please wait...' />
-        </div>
-
-        <div className="flex flex-col flex-1 overflow-hidden overflow-y-auto">
-          <main className="relative flex-1 ">
-            <div className="p-3 2xl:p-10 sm:p-5">
-              <div className="mx-auto max-w-screen-3xl ">
-                {/* Transaction Section */}
-                <section className="p-6 space-y-6 bg-white border rounded-md">
-
-                  <div className="flex flex-wrap items-center justify-between w-full ">
-                    <div className="flex space-x-6">
-                      <div onClick={this.handleGoBack} className='p-1 text-gray-600 border border-gray-400 rounded-full cursor-pointer hover:bg-blue-400 hover:border-blue-400 hover:text-white'><BiArrowBack className='w-6 h-6' /></div>
-                      <h3 className="font-medium text-xl text-[#3D405B] whitespace-nowrap">Category List</h3>
-                    </div>
-                    <div className='flex space-x-6 '>
-                      <form action="#" method="GET"  >
-                        <label htmlFor="mobile-search" className="sr-only">Search</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <BiSearch style={{ fontSize: '1.5rem' }} className="text-gray-500" />
-                          </div>
-                          <input type="text" name="email" id="mobile-search" className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  focus:ring-cyan-600 block w-full pl-10 p-2.5" placeholder="Search" onChange={this.handleSearch} required />
+      <div className="p-4 h-screen overflow-auto">
+        <LoadingOverlay active={loading} spinner text="Please wait..." />
+ 
+        <div className="bg-white p-6 rounded-md shadow-md pt-20">
+          <div className="flex justify-between items-center mb-4">
+            <div className="flex items-center space-x-3">
+                          <button>
+                            <BiArrowBack onClick={() => this.props.history.goBack()} className="w-5 h-5" />
+                          </button>
+                          <h2 className="text-xl font-semibold  text-[#2E3A59]">Category List</h2>
                         </div>
-                      </form>
-                      <button className="flex items-center px-6 py-2 text-sm font-medium text-white capitalize bg-blue-500 rounded-md" onClick={() => this.handleAddCategoryModal()}><MdAdd style={{ fontSize: "1.5rem" }} className="mr-1.5" /> Add Category </button>
-                    </div>
-                  </div>
-                  <div className="pb-2 mt-4 overflow-hidden rounded-lg shadow-md">
-                    <div className="max-w-full overflow-x-auto">
-                      <div className="inline-block min-w-full ">
-                        <div className="overflow-x-auto">
-                          <table className="min-w-full border-0 divide-y ">
-                            <thead className="bg-gray-200 rounded-t">
-                              <tr className="text-sm font-semibold text-left text-gray-500 uppercase">
-                                <th className="px-6 py-3 whitespace-nowrap">#</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Name</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Date/Time</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Enable/Disable</th>
-                                <th className="px-6 py-3 text-center whitespace-nowrap">Actions</th>
-                              </tr>
-                            </thead>
-
-                            <tbody>
-                              {leadItems && leadItems.length > 0 ?
-                                leadItems.map((element, index) => (<React.Fragment key={element.id}>
-                                  <tr key={element.id} className="bg-white border-b border-black border-opacity-10 ">
-                                    <td className="px-6 py-3 text-sm font-medium text-gray-600 whitespace-nowrap">
-                                      {this.state.offset + index + 1}</td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{element && element.name ? element.name : "-"}</td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{moment(new Date(parseInt(element.createdAt))).utcOffset("+05:30").format("YYYY-MM-DD HH:mm")}</td>
-                                    <td className="px-2 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                      <span className="flex justify-center pl-1">
-                                        {element.isDisable === false ?
-                                          <div class="targetablepx-4 tooltip px-3 py-1 font-medium tracking-wider text-blue-100 bg-red-500 border rounded-md shadow-sm hover:shadow-lg hover:bg-green-400 cursor-pointer" onClick={() => this.updateCategoryStatus(element)}>
-                                            <label>Disable</label>
-                                          </div>
-                                          : <div class="targetablepx-4 tooltip px-3 py-1 font-medium tracking-wider text-blue-100 bg-green-700 border rounded-md shadow-sm hover:shadow-lg hover:bg-green-400 cursor-pointer" onClick={() => this.updateCategoryStatus(element)}>
-                                            <label>Enable</label>
-                                          </div>}
-                                      </span>
-                                    </td>
-                                    <td className="flex justify-center px-2 py-3 space-x-2 text-center text-gray-600 whitespace-nowrap">
-                                      <div className='flex space-x-2'>
-                                        <span className="relative">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer" onClick={() => this.handleUpdateCategoryModal(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>Edit</span>
-                                            <MdOutlineEdit style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                        <span className="relative">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer" onClick={() => this.deleteCategory(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>Delete</span>
-                                            <FaRegTrashAlt style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                      </div>
-                                    </td>
-                                  </tr>
-                                </React.Fragment>))
-                                : (<tr className="bg-white bg-opacity-5 " >
-                                  <td className="col-span-3 px-6 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">Not Found</td>
-                                </tr>)
-                              }
-                            </tbody>
-
-                          </table>
-                        </div>
-                      </div>
-                    </div>
-                    {/* Table Pagination Section */}
-                    {
-                      isMobile ?
-                        <nav className="relative z-0 flex justify-end mt-5 w-76">
-                          {
-                            leadTotal && leadTotal > 10 ?
-                              <ReactPaginate
-                                previousLabel={'Prev'}
-                                nextLabel={'Next'}
-                                breakLabel={'...'}
-                                breakClassName={'break-me'}
-                                pageCount={leadTotal / this.state.size}
-                                marginPagesDisplayed={1}
-                                pageRangeDisplayed={1}
-                                onPageChange={this.handlePageClick}
-                                containerClassName={'pagination'}
-                                pageClassName={'page-cls'}
-                                activeClassName={'active'}
-                              />
-                              : null}
-                        </nav> : <nav className="relative z-0 flex justify-end mt-5 w-76">
-                          {
-                            leadTotal && leadTotal > 10 ?
-                              <ReactPaginate
-                                previousLabel={'Previous'}
-                                nextLabel={'Next'}
-                                breakLabel={'...'}
-                                breakClassName={'break-me'}
-                                pageCount={leadTotal / this.state.size}
-                                marginPagesDisplayed={3}
-                                pageRangeDisplayed={3}
-                                onPageChange={this.handlePageClick}
-                                containerClassName={'pagination'}
-                                pageClassName={'page-cls'}
-                                activeClassName={'active'}
-                              />
-                              : null}
-                        </nav>
-                    }
-                  </div>
-                </section>
+ 
+            <div className="flex items-center space-x-4">
+              <div className="relative">
+                <BiSearch className="absolute left-3 top-3 text-black" />
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={this.handleSearch}
+                  className="pl-10 placeholder-black pr-4 py-2 border rounded-md focus:outline-none focus:ring-1 focus:border-black"
+                />
               </div>
+              <button
+                onClick={this.handleAddCategoryModal}
+                className="flex items-center px-4 py-2 bg-[#0A22A8] text-white rounded-md hover:bg-blue-700 transition"
+              >
+                <MdAdd className="mr-1 text-lg" /> Add Category
+              </button>
             </div>
-          </main>
+          </div>
+ 
+          <table className="min-w-full text-sm text-left">
+           
+              <tr>
+                <th className="px-4 py-2 border-b">Sr.</th>
+                <th className="px-4 py-2 border-b">Name</th>
+                <th className="px-4 py-2 border-b">Date/Time</th>
+                <th className="px-4 py-2 border-b text-center">Status</th>
+                <th className="px-4 py-2 border-b text-center">Actions</th>
+              </tr>
+           
+            <tbody>
+              {leadItems.length > 0 ? leadItems.map((item, index) => (
+                <tr key={item.id} className="hover:bg-gray-50 border-b">
+                  <td className="px-4 py-2">{this.state.offset + index + 1}</td>
+                  <td className="px-4 py-2 capitalize">{item.name}</td>
+                  <td className="px-4 py-2">{moment(new Date(item.createdAt)).format("YYYY-MM-DD HH:mm")}</td>
+                  <td className="px-4 py-2 text-center">
+                    <span
+                      className={`text-sm font-medium cursor-pointer
+            ${item.isDisable ? 'text-[#EB2B2B]' : 'text-[#29BB16]'}`}
+                      onClick={() => this.updateCategoryStatus(item)}
+                    >
+                      {item.isDisable ? 'Disable' : 'Enable'}
+                    </span>
+                  </td>
+                  <td className="px-4 py-2 text-center space-x-2 ">
+                    <button onClick={() => this.handleUpdateCategoryModal(item)} className="p-1.5 hover:bg-gray-100 rounded-full">
+                      <MdEdit className="text-[#29BB16] text-lg " />
+                    </button>
+                    <button onClick={() => this.deleteCategory(item)} className="p-1.5 hover:bg-gray-100 rounded-full">
+                      <MdDelete className="text-[#EB2B2B] text-lg" />
+                    </button>
+                  </td>
+                </tr>
+              )) : (
+                <tr>
+                  <td colSpan="5" className="px-4 py-2 text-center text-gray-500">No categories found.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+ 
+          <div className="flex justify-end pr-12 mt-10">
+  {leadTotal > 10 && (
+    <div className="bg-white rounded-md shadow-md px-6 py-3">
+      <ReactPaginate
+        previousLabel={'<'}
+        nextLabel={'>'}
+        breakLabel={'...'}
+        pageCount={Math.ceil(leadTotal / this.state.size)}
+        marginPagesDisplayed={1}
+        pageRangeDisplayed={2}
+        onPageChange={this.handlePageClick}
+        forcePage={this.state.pageNo - 1} // Keeps the current page highlighted
+ 
+        containerClassName="flex items-center gap-2"
+ 
+        pageClassName=""
+        pageLinkClassName="w-9 h-9 flex items-center justify-center border text-gray-700 border-gray-300 rounded-md hover:bg-blue-700 hover:text-white transition"
+ 
+        activeClassName=""
+        activeLinkClassName="w-9 h-9 flex items-center justify-center bg-[#0A22A8] text-white rounded-md"
+ 
+        previousClassName=""
+        previousLinkClassName="w-9 h-9 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+ 
+        nextClassName=""
+        nextLinkClassName="w-9 h-9 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+ 
+        breakClassName=""
+        breakLinkClassName="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-md text-gray-700"
+      />
+    </div>
+  )}
+</div>
+ 
         </div>
-
+ 
         <DialogExample />
-
+ 
         <AddCategoryModal
           handleAddCategoryModalClose={this.handleAddCategoryModalClose}
           addCategoryModal={this.state.addCategoryModal}
@@ -429,7 +270,7 @@ class Category extends Component {
           inputAddUserChange={this.inputAddUserChange}
           createCategorySubmit={this.createCategorySubmit}
         />
-
+ 
         <UpdateCategoryModal
           updateCategoryModal={this.state.updateCategoryModal}
           fieldsUserUpdate={this.state.fieldsUserUpdate}
@@ -438,15 +279,14 @@ class Category extends Component {
           updateCategory={this.updateCategory}
           handleUpdateCategoryModalClose={this.handleUpdateCategoryModalClose}
         />
-      </>
-
+      </div>
     );
   }
 }
+ 
 function mapStateToProps(state) {
-  const { users } = state;
-  return {
-    users
-  };
+  return { users: state.users };
 }
+ 
 export default connect(mapStateToProps)(Category);
+ 

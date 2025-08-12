@@ -33,6 +33,9 @@ function Sidebar({ location, history }) {
     }, 150);
 
   }
+  
+
+
 
 
   return (

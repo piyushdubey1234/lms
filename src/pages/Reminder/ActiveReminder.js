@@ -4,9 +4,9 @@ import { userActions } from '../../_actions';
 import LoadingOverlay from 'react-loading-overlay';
 import ReactPaginate from 'react-paginate';
 import DialogExample from "./components/DialogExample/DialogExample";
-import AddLeadModal from "./components/AddLeadModal";
-import AddFollowUpModal from "./components/AddFollowUpModal/AddFollowUpModal";
-import ShowFollowUpModal from "./components/ShowFollowUpModal";
+import AddLeadModal from "../Lead/components/AddLeadModal";
+import AddFollowUpModal from "../Lead/components/AddFollowUpModal";
+import ShowFollowUpModal from "../Lead/components/ShowFollowUpModal";
 import UpdateLeadModal from "./components/UpdateLeadModal";
 import { isMobile } from "react-device-detect";
 import { confirmAlert } from 'react-confirm-alert';
@@ -19,9 +19,9 @@ import { MdOutlineEdit } from "react-icons/md";
 import { GrAddCircle } from "react-icons/gr";
 import './style.css'
 import { BiArrowBack } from "react-icons/bi";
-
-
-
+ 
+ 
+ 
 class ActiveReminder extends Component {
   constructor(props) {
     super(props);
@@ -79,7 +79,7 @@ class ActiveReminder extends Component {
     this.props.dispatch(userActions.getReminderList(reqData));
     // this.props.dispatch(userActions.getLeadList(reqData));
   }
-
+ 
   static getDerivedStateFromProps(nextProps, prevState) {
     if (nextProps.users.addUserSuccess) {
       return {
@@ -104,61 +104,61 @@ class ActiveReminder extends Component {
         balance: '',
         idParam: '',
         fieldsUserdeduct: ''
-
+ 
       }
     } else {
       return {
         ...nextProps,
-
+ 
       }
     }
   }
-
-
+ 
+ 
   onSelect = (selectedList, selectedItem) => {
     this.setState({ selectedCategory: selectedList });
   }
-
+ 
   onRemove = (selectedList, removedItem) => {
     console.log('selectedList', selectedList);
     console.log('removedItem', removedItem);
     this.setState({ selectedCategory: selectedList });
   }
-
+ 
   onSelectUpdate = (selectedList, selectedItem) => {
     this.setState({ updateSelectedCategory: selectedList });
   }
-
+ 
   onRemoveUpdate = (selectedList, removedItem) => {
     console.log('selectedList', selectedList);
     console.log('removedItem', removedItem);
     this.setState({ updateSelectedCategory: selectedList });
   }
   // //////////////////////////////////////////////////
-
-
+ 
+ 
   onUserSelect = (selectedList, selectedItem) => {
     this.setState({ selectedUser: selectedList });
   }
-
+ 
   onUserRemove = (selectedList, removedItem) => {
     console.log('selectedList', selectedList);
     console.log('removedItem', removedItem);
     this.setState({ selectedUser: selectedList });
   }
-
+ 
   onUserSelectUpdate = (selectedList, selectedItem) => {
     this.setState({ updateSelectedUser: selectedList });
   }
-
+ 
   onUserRemoveUpdate = (selectedList, removedItem) => {
     console.log('selectedList', selectedList);
     console.log('removedItem', removedItem);
     this.setState({ updateSelectedUser: selectedList });
   }
-
-
-
+ 
+ 
+ 
   handlePageClick = (data) => {
     console.log("data  ", data);
     let offset = Math.ceil(data.selected * this.state.size);
@@ -172,7 +172,7 @@ class ActiveReminder extends Component {
     }
     this.props.dispatch(userActions.getReminderList(datatemp));
   }
-
+ 
   handleSearch = (event) => {
     event.preventDefault();
     let { value } = event.target;
@@ -186,7 +186,7 @@ class ActiveReminder extends Component {
     }
     this.props.dispatch(userActions.getReminderList(data));
   }
-
+ 
   disableLead = (data) => {
     let datatemp = {
       "id": data._id,
@@ -212,7 +212,7 @@ class ActiveReminder extends Component {
       ]
     });
   }
-
+ 
   deleteLead = (data) => {
     let datatemp = {
       "id": data.id,
@@ -224,9 +224,9 @@ class ActiveReminder extends Component {
       "pageNo": this.state.pageNo,
       "size": this.state.size
     }
-
+ 
     confirmAlert({
-
+ 
       title: 'Confirm to Delete?',
       message: `Are you sure to delete ${data.name} lead?`,
       buttons: [
@@ -240,47 +240,47 @@ class ActiveReminder extends Component {
       ]
     });
   }
-
+ 
   handleOpenCreateModalMoreDetails = (data) => {
     this.props.history.push("/app/moreDetails/" + data.leadId.id)
   }
-
+ 
   handleMoreDetailsHideModal = () => {
     this.setState({ moreDetailsCreateModal: false });
   }
-
+ 
   handleShowFollowUpModal = (data) => {
     let reqData = {
       "leadId": data.leadId.id,
       "keyWord": this.state.keyWord,
       "pageNo": this.state.pageNo,
       "size": this.state.size
-
+ 
     }
     this.props.dispatch(userActions.getFollowUpListByLeadId(reqData))
     this.setState({ showFollowUpModal: true });
   }
-
+ 
   handleHideFollowUpModal = () => {
     this.setState({ showFollowUpModal: false });
   }
-
+ 
   handleOpenCreateModalUpdatePassword = (data) => {
     console.log('data........', data);
     this.props.dispatch(userActions.getAllCategory());
     this.props.dispatch(userActions.getAllUser());
-
+ 
     this.setState({ UpdateQuoteCreateModal: true, fieldsUserUpdate: data.leadId, updateSelectedCategory: data.leadId.categoryList, updateSelectedUser: data.leadId.assigneeList });
   }
   handleUpdatePasswordHideModal = () => {
     this.setState({ UpdateQuoteCreateModal: false, updateSelectedCategory: [], updateSelectedUser: [] });
   }
-
+ 
   handleAddUserHideModal = () => {
     this.setState({ addQuoteModal: false });
     // this.setState({ appsettingUpdateModal: false });
   }
-
+ 
   handleOpenCreateModal = () => {
     // console.log("clicked");
     this.setState({ addQuoteModal: true });
@@ -305,16 +305,16 @@ class ActiveReminder extends Component {
     console.log(name, value);
     this.setState({ fieldsUserUpdate, errorsUpdateQuote });
   }
-
+ 
   setDateAndTimeValue = (event) => {
-
+ 
     //   console.log('eventevent', event);
     //   let dateAndTimeValue = this.state.dateAndTimeValue;
     //   dateAndTimeValue = { moment(new Date(value)).format("YYYY-MM-DD HH:mm")
     // }
     this.setState({ dateAndTimeValue: event });
   }
-
+ 
   inputChangeUpdatePasswordUser = (e) => {
     e.preventDefault();
     console.log("1111111111111", e.target.value);
@@ -326,15 +326,15 @@ class ActiveReminder extends Component {
     console.log(name, value);
     this.setState({ fieldsUserPasswordUpdate, errorsUpdatePassword });
   }
-
+ 
   createLeadSubmit = () => {
     if (this.handleValidationAddUser()) {
       let selectedCategoryData = this.state.selectedCategory && this.state.selectedCategory.length > 0 ?
         this.state.selectedCategory.map((element) => (element.id)) : null
-
+ 
       let selectedUserData = this.state.selectedUser && this.state.selectedUser.length > 0 ?
         this.state.selectedUser.map((element) => (element._id)) : null
-
+ 
       let reqData = {
         "name": this.state.fieldsQuote.name,
         "calenderDate": this.state.fieldsQuote.calenderDate,
@@ -346,12 +346,12 @@ class ActiveReminder extends Component {
       this.props.dispatch(userActions.createLead(reqData));
     }
   }
-
+ 
   handleValidationAddUser = () => {
     let fieldsQuote = this.state.fieldsQuote;
     let errorsQuote = {};
     let formIsValid = true;
-
+ 
     //name
     if (!fieldsQuote["name"] || fieldsQuote["name"] === "") {
       formIsValid = false;
@@ -362,7 +362,7 @@ class ActiveReminder extends Component {
       formIsValid = false;
       errorsQuote["calenderDate"] = "Date cannot be empty";
     }
-
+ 
     //requirement
     if (!fieldsQuote["requirement"] || fieldsQuote["requirement"] === "") {
       formIsValid = false;
@@ -373,24 +373,24 @@ class ActiveReminder extends Component {
       formIsValid = false;
       errorsQuote["source"] = "Source cannot be empty";
     }
-
+ 
     console.log('errorsUpdateQuoteerrorsUpdateQuoteerrorsUpdateQuote', errorsQuote);
     this.setState({ errorsQuote: errorsQuote });
     return formIsValid;
   }
-
+ 
   updateLead = () => {
     // let { users } = this.props;
     // let { filesDetails } = users;
-
+ 
     if (this.handleValidationUpdateUser()) {
-
+ 
       let selectedCategoryData = this.state.updateSelectedCategory && this.state.updateSelectedCategory.length > 0 ?
         this.state.updateSelectedCategory.map((element) => (element.id)) : null
-
+ 
       let selectedUserData = this.state.updateSelectedUser && this.state.updateSelectedUser.length > 0 ?
         this.state.updateSelectedUser.map((element) => (element._id)) : null
-
+ 
       let reqData = {
         "id": this.state.fieldsUserUpdate.id,
         "name": this.state.fieldsUserUpdate.name,
@@ -408,40 +408,41 @@ class ActiveReminder extends Component {
       this.props.dispatch(userActions.updateLead(reqData, paginationData));
     }
   }
-
+ 
   createFollowUp = () => {
-
     if (this.handleValidationComment()) {
       let reqData = {
-        "leadId": this.state.fieldsUserUpdate.id,
-        "comment": this.state.fieldsUserUpdate.comment,
+        "leadId": this.state.fieldsFollowUp.id,
+        "comment": this.state.fieldsFollowUp.comment,
+        "isFollowup": true,
         // "reminderDate": moment(new Date(this.state.dateAndTimeValue)).format("YYYY-MM-DD HH:mm")
         "reminderDate": this.state.dateAndTimeValue ? moment(new Date(this.state.dateAndTimeValue)).format("YYYY-MM-DD HH:mm") : null
       }
       let paginationData = {
         "keyWord": this.state.keyWord,
         "pageNo": this.state.pageNo,
-        "size": this.state.size
+        "size": this.state.size,
+        "status": this.props.match.params.status.toUpperCase(),
       }
-
+ 
       console.log('reqData??????/', reqData);
-
+ 
       console.log("createFollowUp>>>>>>>>>>>>>>>>>>>>>>>", reqData);
       this.props.dispatch(userActions.createFollowUp(reqData, paginationData));
     }
   }
-
+ 
   handleValidationUpdateUser = () => {
     let fieldsUserUpdate = this.state.fieldsUserUpdate;
     let errorsUpdateQuote = {};
     let formIsValid = true;
-
+ 
     //name
     if (!fieldsUserUpdate["name"] || fieldsUserUpdate["name"] === "") {
       formIsValid = false;
       errorsUpdateQuote["name"] = "Name cannot be empty";
     }
-
+ 
     //calenderDate
     if (!fieldsUserUpdate["calenderDate"] || fieldsUserUpdate["calenderDate"] === "") {
       formIsValid = false;
@@ -461,34 +462,34 @@ class ActiveReminder extends Component {
     this.setState({ errorsUpdateQuote: errorsUpdateQuote });
     return formIsValid;
   }
-
+ 
   handleValidationComment = () => {
     let fieldsUserUpdate = this.state.fieldsUserUpdate;
     let errorsUpdateQuote = {};
     let formIsValid = true;
-
+ 
     //comment
     if (!fieldsUserUpdate["comment"] || fieldsUserUpdate["comment"] === "") {
       formIsValid = false;
       errorsUpdateQuote["comment"] = "Comment cannot be empty";
     }
-
+ 
     console.log("errorsUpdateQuoteerrorsUpdateQuoteerrorsUpdateQuote", errorsUpdateQuote);
     this.setState({ errorsUpdateQuote: errorsUpdateQuote });
     return formIsValid;
   }
-
+ 
   handleAddLeadModal = () => {
     this.props.dispatch(userActions.getAllCategory());
     this.props.dispatch(userActions.getAllUser());
-
+ 
     this.setState({ addLeadModal: true, })
   }
-
+ 
   handleFollowUpOpenModal = (data) => {
     this.setState({ followUpModal: true, fieldsUserUpdate: data })
   }
-
+ 
   handlePasswordModal = (data) => {
     this.setState({ creditpasswordOpenModal: true, fieldsUserPasswordUpdate: data })
   }
@@ -501,7 +502,7 @@ class ActiveReminder extends Component {
   handleCreditActivityHideModal = () => {
     this.setState({ addLeadModal: false, selectedCategory: [], selectedUser: [] })
   }
-
+ 
   handleUpdatePasswordHideModalAdd = () => {
     this.setState({ AddBalanceModal: false });
   }
@@ -511,300 +512,288 @@ class ActiveReminder extends Component {
   handleOpenCreateModalUpdatePasswordAddBal = (data) => {
     this.setState({ idParam: data && data.id });
     this.setState({ AddBalanceModal: true, fieldsUserUpdate: { id: this.props.match.params.id } });
-
-
+ 
+ 
     console.log("11111111111", data && data.id);
   }
   handleOpenCreateModalPassword = (data) => {
     this.setState({ DeductBalanceModal: true, fieldsUserdeduct: data.id });
   }
-
+ 
   handleValidationUpdateUserAdd = () => {
     let balance = this.state.balance;
     let errorsUpdateQuoteAdd = {};
     let formIsValid = true;
-
+ 
     //name
     if (!balance || balance === "") {
       formIsValid = false;
       errorsUpdateQuoteAdd["balance"] = "Cannot be empty";
     }
-
-
+ 
+ 
     console.log("errorsUpdateQuoteAdderrorsUpdateQuoteAdderrorsUpdateQuoteAdd", errorsUpdateQuoteAdd);
     this.setState({ errorsUpdateQuoteAdd: errorsUpdateQuoteAdd });
     return formIsValid;
   }
-
+ 
   setBalance = (e) => {
     e.preventDefault();
     let value = e.target.value;
     console.log('value__________', value);
     this.setState({ balance: value })
   }
-
+ 
   handleSelectedTag = (selectedTag) => {
     console.log("selectedselectedselected  ", selectedTag);
     this.setState({ selectedTag: selectedTag });
   };
-
-
+ 
+ 
   handleGoBack = () => {
     this.props.history.goBack();
   };
-
+ 
   render() {
-
+ 
     let { users } = this.props;
     let { filesDetails, reminderItems, reminderTotal, loading, getAllCategory, getAllUser, followUpItems, followUpTotal } = users;
-
+ 
     return (
-
-      <>
-        <div>
-          <LoadingOverlay
-            active={loading}
-            className="temp001"
-            spinner
-            text='Please wait...' />
-        </div>
-
-        <div className="flex flex-col flex-1 overflow-hidden overflow-y-auto">
-          <main className="relative flex-1 ">
-            <div className="p-3 2xl:p-10 sm:p-5">
-              <div className="mx-auto max-w-screen-3xl ">
-                {/* Transaction Section */}
-                <section className="p-6 space-y-6 bg-white border rounded-md">
-
-                  <div className="flex flex-wrap items-center justify-between w-full ">
-                    <div className="flex space-x-6">
-                      <div onClick={this.handleGoBack} className='p-1 text-gray-600 border border-gray-400 rounded-full cursor-pointer hover:bg-blue-400 hover:border-blue-400 hover:text-white'><BiArrowBack className='w-6 h-6' /></div>
-                      <h3 className="font-medium text-xl text-[#3D405B] whitespace-nowrap">Active Reminder List</h3>
-                    </div>
-
-                    <div className='flex space-x-6 '>
-                      <form action="#" method="GET"  >
-                        <label htmlFor="mobile-search" className="sr-only">Search</label>
-                        <div className="relative">
-                          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <BiSearch style={{ fontSize: '1.5rem' }} className="text-gray-500" />
-                          </div>
-                          <input type="text" name="email" id="mobile-search" className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  focus:ring-cyan-600 block w-full pl-10 p-2.5" placeholder="Search" onChange={this.handleSearch} required />
-                        </div>
-                      </form>
-                      {/* <button className="flex items-center px-6 py-2 text-sm font-medium text-white capitalize bg-blue-500 rounded-md" onClick={() => this.handleAddLeadModal()}><MdAdd style={{ fontSize: "1.5rem" }} className="mr-1.5" /> Add Lead </button> */}
-                    </div>
-                  </div>
-
-                  <div className="pb-2 mt-4 overflow-hidden rounded-lg shadow-md">
-                    <div className="max-w-full overflow-x-auto">
-                      <div className="inline-block min-w-full ">
-                        <div className="overflow-x-auto">
-                          <table className="min-w-full border-0 divide-y ">
-                            <thead className="bg-gray-200 rounded-t">
-                              <tr className="text-sm font-semibold text-left text-gray-500 uppercase">
-                                <th className="px-6 py-3 whitespace-nowrap">#</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Lead Name</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Ticket No.</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Requirement</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Reminder Date</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Remark</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Date ( Time )</th>
-                                <th className="px-6 py-3 whitespace-nowrap">Enable/Disable</th>
-                                <th className="px-6 py-3 text-center whitespace-nowrap">Actions</th>
-                              </tr>
-                            </thead>
-
-                            <tbody>
-                              {reminderItems && reminderItems.length > 0 ?
-                                reminderItems.map((element, index) => (<React.Fragment key={element.id}>
-                                  <tr key={element.id} className="bg-white border-b border-black border-opacity-10 ">
-                                    <td className="px-6 py-3 text-sm font-medium text-gray-600 whitespace-nowrap">
-                                      {this.state.offset + index + 1}</td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{element && element.leadId
-                                      && element.leadId.name ? element.leadId.name : "-"}</td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{element && element.slug ? element.slug : "-"}</td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                      {element && element.leadId && element.leadId.requirement ? element.leadId.requirement : "-"}
-                                    </td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                      {moment(new Date(parseInt(element.reminderDate))).format("DD-MM-YYYY (HH:mm A)")}
-                                    </td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                      {element && element.comment ? element.comment : "-"}
-                                    </td>
-                                    <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                    {moment(new Date(parseInt(element.createdAt))).utcOffset("+05:30").format("DD-MM-YYYY (HH:mm A)")}
-                                    </td>
-                                    <td className="px-2 py-3 text-sm text-gray-600 whitespace-nowrap">
-                                      <span className="flex justify-center pl-1">
-                                        {element.isDisable === false ?
-                                          <div class="targetablepx-4 tooltip px-3 py-1 font-medium tracking-wider text-blue-100 bg-green-700 border rounded-md shadow-sm hover:shadow-lg hover:bg-green-400 cursor-pointer" onClick={() => this.disableLead(element)}>
-                                            <label>Active</label>
-                                          </div>
-                                          : <div class="targetablepx-4 tooltip px-3 py-1 font-medium tracking-wider text-blue-100 bg-red-500 border rounded-md shadow-sm hover:shadow-lg hover:bg-green-400 cursor-pointer" onClick={() => this.disableLead(element)}>
-                                            <label>Deactive</label>
-                                          </div>}
-                                      </span>
-                                    </td>
-                                    <td className="flex justify-center px-2 py-3 space-x-2 text-center text-gray-600 whitespace-nowrap">
-                                      <div className='flex space-x-2'>
-                                        <span className="relative">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer" onClick={() => this.handleFollowUpOpenModal(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>Add Follow Up</span>
-                                            <GrAddCircle style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                        <span className="relative ">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer  " onClick={() => this.handleShowFollowUpModal(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>Show Follow List</span>
-                                            <BiDetail style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                        <span className="relative ">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer  " onClick={() => this.handleOpenCreateModalMoreDetails(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>More Details</span>
-                                            <BiDetail style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                        <span className="relative">
-                                          <div class="targetablepx-4 tooltip p-2 rounded-full font-medium hover:bg-blue-100 cursor-pointer" onClick={() => this.handleOpenCreateModalUpdatePassword(element)}>
-                                            <span className='top-0 left-0 p-6 mx-auto -mt-8 text-sm text-white bg-gray-500 rounded tooltip-text'>Edit</span>
-                                            <MdOutlineEdit style={{ fontSize: "1.5rem" }} />
-                                          </div>
-                                        </span>
-                                      </div>
-                                    </td>
-
-                                  </tr>
-                                </React.Fragment>))
-                                : (<tr className="bg-white bg-opacity-5 " >
-                                  <td className="col-span-3 px-6 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">Not Found</td>
-                                </tr>)
-                              }
-                            </tbody>
-
-                          </table>
-                        </div>
-                      </div>
-                    </div>
-                    {isMobile ?
-                      <nav className="relative z-0 flex justify-end mt-5 w-76">
-                        {
-                          reminderTotal && reminderTotal > 10 ?
-                            <ReactPaginate
-                              previousLabel={'Prev'}
-                              nextLabel={'Next'}
-                              breakLabel={'...'}
-                              breakClassName={'break-me'}
-                              pageCount={reminderTotal / this.state.size}
-                              marginPagesDisplayed={1}
-                              pageRangeDisplayed={1}
-                              onPageChange={this.handlePageClick}
-                              containerClassName={'pagination'}
-                              pageClassName={'page-cls'}
-                              activeClassName={'active'}
-                            />
-                            : null}
-                      </nav> : <nav className="relative z-0 flex justify-end mt-5 w-76">
-                        {reminderTotal && reminderTotal > 10 ?
-                          <ReactPaginate
-                            previousLabel={'Previous'}
-                            nextLabel={'Next'}
-                            breakLabel={'...'}
-                            breakClassName={'break-me'}
-                            pageCount={reminderTotal / this.state.size}
-                            marginPagesDisplayed={3}
-                            pageRangeDisplayed={3}
-                            onPageChange={this.handlePageClick}
-                            containerClassName={'pagination'}
-                            pageClassName={'page-cls'}
-                            activeClassName={'active'}
-                          />
-                          : null}
-                      </nav>}
-                  </div>
-                </section>
-              </div>
+ 
+ 
+      <div className="p-4 overflow-auto h-screen">
+        <LoadingOverlay active={loading} spinner text="Please wait..." />
+        <div className="bg-white p-6 rounded-md shadow-md pt-20">
+          <div className="flex justify-between items-center mb-4">
+            <div className="flex items-center space-x-3">
+              <button>
+                <BiArrowBack onClick={() => this.props.history.goBack()} className="w-5 h-5" />
+              </button>
+              <h2 className="font-medium text-xl text-[#3D405B] whitespace-nowrap">Active Reminder List</h2>
             </div>
-          </main>
+ 
+            <div className='flex space-x-6 '>
+              <form action="#" method="GET"  >
+                <label htmlFor="mobile-search" className="sr-only">Search</label>
+                <div className="relative">
+                  <BiSearch className="absolute left-3 top-3 text-black" />
+                </div>
+                <input type="text"
+                  name="email"
+                  id="mobile-search"
+                  placeholder="Search..."
+                  onChange={this.handleSearch} required
+                  className="pl-10 placeholder-black pr-4 py-2 border rounded-md focus:outline-none focus:ring-1 focus:border-black" />
+              </form>
+            </div>
+          </div>
+ 
+ 
+  
+          <div className="w-full overflow-x-auto">
+            <table className="min-w-[1200px] w-full text-sm text-left border-collapse">
+              <thead>
+ 
+                <th className="px-6 py-3 whitespace-nowrap border-b">Sr.</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Lead Name</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Ticket No.</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Requirement</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Reminder Date</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Remark</th>
+                <th className="px-6 py-3 whitespace-nowrap border-b">Date ( Time )</th>
+                <th className="px-6 py-3 text-center whitespace-nowrap border-b">Status</th>
+ 
+ 
+              </thead>
+ 
+              <tbody>
+                {reminderItems && reminderItems.length > 0 ?
+                  reminderItems.map((element, index) => (<React.Fragment key={element.id}>
+                    <tr key={element.id} className="bg-white border-b border-black border-opacity-10 ">
+                      <td className="px-6 py-3 text-sm font-medium text-gray-600 whitespace-nowrap">
+                        {this.state.offset + index + 1}</td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{element && element.leadId
+                        && element.leadId.name ? element.leadId.name : "-"}</td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">{element && element.slug ? element.slug : "-"}</td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
+                        {element && element.leadId && element.leadId.requirement ? element.leadId.requirement : "-"}
+                      </td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
+                        {moment(new Date(parseInt(element.reminderDate))).format("DD-MM-YYYY (HH:mm A)")}
+                      </td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
+                        {element && element.comment ? element.comment : "-"}
+                      </td>
+                      <td className="px-6 py-3 text-sm text-gray-600 whitespace-nowrap">
+                        {moment(new Date(parseInt(element.createdAt))).utcOffset("+05:30").format("DD-MM-YYYY (HH:mm A)")}
+                      </td>
+                     <td className="px-2 py-3 text-center">
+  <span
+    className={`text-sm font-medium cursor-pointer
+      ${element.isDisable ? 'text-[#EB2B2B]' : 'text-[#29BB16]'}`}
+    onClick={() => this.disableLead(element)}
+  >
+    {element.isDisable ? 'Deactive' : 'Active'}
+  </span>
+</td>
+ 
+ 
+ 
+                    </tr>
+                  </React.Fragment>))
+                  : (<tr className="bg-white bg-opacity-5 " >
+                    <td className="col-span-3 px-6 py-3 text-sm font-medium text-gray-500 whitespace-nowrap">Not Found</td>
+                  </tr>)
+                }
+              </tbody>
+ 
+            </table>
+          </div>
+ 
+ 
+          {isMobile ? (
+            <nav className="relative z-0 flex justify-end mt-5 w-76">
+              {reminderTotal && reminderTotal > 10 ? (
+                <div className="bg-white rounded-md shadow-md px-4 py-2">
+                  <ReactPaginate
+                    previousLabel={"<"}
+                    nextLabel={">"}
+                    breakLabel={"..."}
+                    pageCount={Math.ceil(reminderTotal / this.state.size)}
+                    marginPagesDisplayed={1}
+                    pageRangeDisplayed={1}
+                    onPageChange={this.handlePageClick}
+                    forcePage={this.state.pageNo - 1} // keep selected page highlighted
+ 
+                    containerClassName="flex items-center gap-2"
+                    pageClassName=""
+                    pageLinkClassName="w-8 h-8 flex items-center justify-center border text-gray-700 border-gray-300 rounded-md hover:bg-blue-700 hover:text-white transition"
+                    activeClassName=""
+                    activeLinkClassName="w-8 h-8 flex items-center justify-center bg-[#0A22A8] text-white rounded-md"
+                    previousClassName=""
+                    previousLinkClassName="w-8 h-8 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+                    nextClassName=""
+                    nextLinkClassName="w-8 h-8 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+                    breakClassName=""
+                    breakLinkClassName="w-8 h-8 flex items-center justify-center border border-gray-300 rounded-md text-gray-700"
+                  />
+                </div>
+              ) : null}
+            </nav>
+          ) : (
+            <nav className="relative z-0 flex justify-end mt-5 w-76">
+              {reminderTotal && reminderTotal > 10 ? (
+                <div className="bg-white rounded-md shadow-md px-6 py-3">
+                  <ReactPaginate
+                    previousLabel={"<"}
+                    nextLabel={">"}
+                    breakLabel={"..."}
+                    pageCount={Math.ceil(reminderTotal / this.state.size)}
+                    marginPagesDisplayed={1}
+                    pageRangeDisplayed={2}
+                    onPageChange={this.handlePageClick}
+                    forcePage={this.state.pageNo - 1}
+ 
+                    containerClassName="flex items-center gap-2"
+                    pageClassName=""
+                    pageLinkClassName="w-9 h-9 flex items-center justify-center border text-gray-700 border-gray-300 rounded-md hover:bg-blue-700 hover:text-white transition"
+                    activeClassName=""
+                    activeLinkClassName="w-9 h-9 flex items-center justify-center bg-[#0A22A8] text-white rounded-md"
+                    previousClassName=""
+                    previousLinkClassName="w-9 h-9 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+                    nextClassName=""
+                    nextLinkClassName="w-9 h-9 flex items-center justify-center border border-white rounded-md text-gray-700 hover:bg-[#E6E6E6] hover:text-white transition"
+                    breakClassName=""
+                    breakLinkClassName="w-9 h-9 flex items-center justify-center border border-gray-300 rounded-md text-gray-700"
+                  />
+                </div>
+              ) : null}
+            </nav>
+          )}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+          <DialogExample />
+ 
+          <AddLeadModal
+            handleCreditActivityHideModal={this.handleCreditActivityHideModal}
+            getAllCategory={getAllCategory}
+            getAllUser={getAllUser}
+            options={getAllCategory}
+            selectedValue={this.state.selectedValue}
+            onSelect={this.onSelect}
+            onRemove={this.onRemove}
+            onUserSelect={this.onUserSelect}
+            onUserRemove={this.onUserRemove}
+            handleSelectedTag={this.handleSelectedTag}
+            selectedTag={this.state.selectedTag}
+            addLeadModal={this.state.addLeadModal}
+            addQuoteModal={this.state.addQuoteModal}
+            fieldsQuote={this.state.fieldsQuote}
+            errorsQuote={this.state.errorsQuote}
+            inputAddUserChange={this.inputAddUserChange}
+            createLeadSubmit={this.createLeadSubmit}
+            createQuoteSubmit={this.createQuoteSubmit}
+            handleSelectType={this.handleSelectType}
+            handleAddUserHideModal={this.handleAddUserHideModal}
+          />
+ 
+          <AddFollowUpModal
+            handleFollowUpHideModal={this.handleFollowUpHideModal}
+            followUpModal={this.state.followUpModal}
+            addQuoteModal={this.state.addQuoteModal}
+            fieldsQuote={this.state.fieldsQuote}
+            errorsQuote={this.state.errorsQuote}
+            inputAddUserChange={this.inputAddUserChange}
+            createLeadSubmit={this.createLeadSubmit}
+            createQuoteSubmit={this.createQuoteSubmit}
+            handleSelectType={this.handleSelectType}
+            handleAddUserHideModal={this.handleAddUserHideModal}
+          />
+ 
+          <UpdateLeadModal
+            getAllCategory={getAllCategory}
+            getAllUser={getAllUser}
+            updateSelectedUser={this.state.updateSelectedUser}
+            updateSelectedCategory={this.state.updateSelectedCategory}
+            onSelectUpdate={this.onSelectUpdate}
+            onRemoveUpdate={this.onRemoveUpdate}
+            onUserSelectUpdate={this.onUserSelectUpdate}
+            onUserRemoveUpdate={this.onUserRemoveUpdate}
+            UpdateQuoteCreateModal={this.state.UpdateQuoteCreateModal}
+            fieldsUserUpdate={this.state.fieldsUserUpdate}
+            errorsUpdateQuote={this.state.errorsUpdateQuote}
+            inputChangeUpdateUser={this.inputChangeUpdateUser}
+            updateLead={this.updateLead}
+            handleAppSeetingHideModal={this.handleUpdatePasswordHideModal}
+          />
+ 
+          <AddFollowUpModal
+            fieldsUserUpdate={this.state.fieldsUserUpdate}
+            errorsUpdateQuote={this.state.errorsUpdateQuote}
+            inputChangeUpdateUser={this.inputChangeUpdateUser}
+            createFollowUp={this.createFollowUp}
+            handleFollowUpHideModal={this.handleFollowUpHideModal}
+            followUpModal={this.state.followUpModal}
+            dateAndTimeValue={this.state.dateAndTimeValue}
+            setDateAndTimeValue={this.setDateAndTimeValue}
+          />
+ 
+          <ShowFollowUpModal
+            handleHideFollowUpModal={this.handleHideFollowUpModal}
+            showFollowUpModal={this.state.showFollowUpModal}
+            followUpItems={followUpItems}
+            followUpTotal={followUpTotal}
+            offset={this.state.offset}
+          />
+ 
         </div>
-
-        <DialogExample />
-
-        <AddLeadModal
-          handleCreditActivityHideModal={this.handleCreditActivityHideModal}
-          getAllCategory={getAllCategory}
-          getAllUser={getAllUser}
-          options={getAllCategory}
-          selectedValue={this.state.selectedValue}
-          onSelect={this.onSelect}
-          onRemove={this.onRemove}
-          onUserSelect={this.onUserSelect}
-          onUserRemove={this.onUserRemove}
-          handleSelectedTag={this.handleSelectedTag}
-          selectedTag={this.state.selectedTag}
-          addLeadModal={this.state.addLeadModal}
-          addQuoteModal={this.state.addQuoteModal}
-          fieldsQuote={this.state.fieldsQuote}
-          errorsQuote={this.state.errorsQuote}
-          inputAddUserChange={this.inputAddUserChange}
-          createLeadSubmit={this.createLeadSubmit}
-          createQuoteSubmit={this.createQuoteSubmit}
-          handleSelectType={this.handleSelectType}
-          handleAddUserHideModal={this.handleAddUserHideModal}
-        />
-
-        <AddFollowUpModal
-          handleFollowUpHideModal={this.handleFollowUpHideModal}
-          followUpModal={this.state.followUpModal}
-          addQuoteModal={this.state.addQuoteModal}
-          fieldsQuote={this.state.fieldsQuote}
-          errorsQuote={this.state.errorsQuote}
-          inputAddUserChange={this.inputAddUserChange}
-          createLeadSubmit={this.createLeadSubmit}
-          createQuoteSubmit={this.createQuoteSubmit}
-          handleSelectType={this.handleSelectType}
-          handleAddUserHideModal={this.handleAddUserHideModal}
-        />
-
-        <UpdateLeadModal
-          getAllCategory={getAllCategory}
-          getAllUser={getAllUser}
-          updateSelectedUser={this.state.updateSelectedUser}
-          updateSelectedCategory={this.state.updateSelectedCategory}
-          onSelectUpdate={this.onSelectUpdate}
-          onRemoveUpdate={this.onRemoveUpdate}
-          onUserSelectUpdate={this.onUserSelectUpdate}
-          onUserRemoveUpdate={this.onUserRemoveUpdate}
-          UpdateQuoteCreateModal={this.state.UpdateQuoteCreateModal}
-          fieldsUserUpdate={this.state.fieldsUserUpdate}
-          errorsUpdateQuote={this.state.errorsUpdateQuote}
-          inputChangeUpdateUser={this.inputChangeUpdateUser}
-          updateLead={this.updateLead}
-          handleAppSeetingHideModal={this.handleUpdatePasswordHideModal}
-        />
-
-        <AddFollowUpModal
-          fieldsUserUpdate={this.state.fieldsUserUpdate}
-          errorsUpdateQuote={this.state.errorsUpdateQuote}
-          inputChangeUpdateUser={this.inputChangeUpdateUser}
-          createFollowUp={this.createFollowUp}
-          handleFollowUpHideModal={this.handleFollowUpHideModal}
-          followUpModal={this.state.followUpModal}
-          dateAndTimeValue={this.state.dateAndTimeValue}
-          setDateAndTimeValue={this.setDateAndTimeValue}
-        />
-
-        <ShowFollowUpModal
-          handleHideFollowUpModal={this.handleHideFollowUpModal}
-          showFollowUpModal={this.state.showFollowUpModal}
-          followUpItems={followUpItems}
-          followUpTotal={followUpTotal}
-          offset={this.state.offset}
-        />
-      </>
-
+      </div>
     );
   }
 }
@@ -815,3 +804,5 @@ function mapStateToProps(state) {
   };
 }
 export default connect(mapStateToProps)(ActiveReminder);
+ 
+ 

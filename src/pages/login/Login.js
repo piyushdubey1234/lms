@@ -1,6 +1,10 @@
 import React, { Component } from "react";
-import { connect } from 'react-redux';
-import { userActions } from '../../_actions';
+import { connect } from "react-redux";
+import { userActions } from "../../_actions";
+import { FcGoogle } from "react-icons/fc";
+import { FaApple, FaFacebookF } from "react-icons/fa";
+import { AiOutlineFileText } from "react-icons/ai";
+import signupIcon from '../../assets/img/signupIcon.png';
 
 class Login extends Component {
   constructor(props) {
@@ -10,103 +14,171 @@ class Login extends Component {
     this.state = {
       fieldslogin: {},
       errorslogin: {},
-    }
+    };
   }
 
   inputChange = (e) => {
-    e.preventDefault();
-    let { name, value } = e.target;
-    let fieldslogin = this.state.fieldslogin;
-    let errorslogin = this.state.errorslogin;
-    fieldslogin[name] = value;
-    errorslogin[name] = "";
-    this.setState({ fieldslogin, errorslogin });
-  }
+    const { name, value } = e.target;
+    this.setState((prevState) => ({
+      fieldslogin: {
+        ...prevState.fieldslogin,
+        [name]: value,
+      },
+      errorslogin: {
+        ...prevState.errorslogin,
+        [name]: "",
+      },
+    }));
+  };
 
   loginSubmit = (e) => {
     e.preventDefault();
     if (this.handleValidationLogin()) {
-      let { userName, password, } = this.state.fieldslogin;
-      console.log("asdfasdf  ", userName, password);
-      this.props.dispatch(userActions.login({ userName: userName, password: password, }, this.props));
+      const { userName, password } = this.state.fieldslogin;
+      this.props.dispatch(userActions.login({ userName, password }, this.props));
     }
-
-  }
+  };
 
   handleValidationLogin = () => {
-    let fieldslogin = this.state.fieldslogin;
-    let errorslogin = {};
+    const { userName, password } = this.state.fieldslogin;
+    const errorslogin = {};
     let formIsValid = true;
 
-    //Email
-    if (!fieldslogin["userName"] || fieldslogin["userName"] === "") {
+    if (!userName) {
       formIsValid = false;
       errorslogin["userName"] = "Cannot be empty";
     }
 
-    //Password
-    if (!fieldslogin["password"]) {
+    if (!password) {
       formIsValid = false;
       errorslogin["password"] = "Please enter password!";
     }
-    this.setState({ errorslogin: errorslogin });
+
+    this.setState({ errorslogin });
     return formIsValid;
-  }
+  };
 
   onClickMenu = (url) => {
-    this.props.history.push(url)
-  }
+    this.props.history.push(url);
+  };
+
+  // ✅ NEW: Google login click handler
+  handleGoogleLogin = () => {
+    window.location.href = "http://localhost:6366/api/v1/auth/google";
+  };
 
   render() {
-
     return (
-      <div className="bg-black/70">
-        <section className="flex items-center justify-center min-h-screen backdrop-blur-sm">
-          {/* login container */}
-          <div className="flex items-center py-14 px-6 shadow-lg bg-white/50 rounded-2xl">
-            {/* form */}
-            <div className="px-8 w-full md:px-8">
-              <div className="w-full px-8 space-y-2 h-18">
-                <span className="flex justify-center text-3xl font-bold text-black first-letter:uppercase">Lead Admin Panel</span>
-              </div>
-              <h2 className="mt-6 text-2xl font-bold text-[#002D74]">Login</h2>
-              <form action className="flex flex-col gap-4 mt-4 space-y-4">
-                <div className="relative">
-                  <input className={`px-10 py-3 placeholder-blueGray-400 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full ease-linear transition-all duration-150 ${!this.state.errorslogin["userName"] ? "placeholder-gray-500" : "border border-opacity-100 border-red-500 "}`}
-                    id="userName" name="userName" placeholder="User name" type="text" onChange={this.inputChange} />
-                  {this.state.errorslogin["userName"] ?
-                    <div className="text-xs text-red-600 invalid-feedback">
-                      {this.state.errorslogin["userName"]}
-                    </div>
-                    : null}
-                  {/* icon userName */}
-                  <span className="absolute text-gray-500 top-4 left-2"><svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                  </svg></span>
-                </div>
+      <div className="flex min-h-screen bg-[#f9f9ff] items-center justify-center">
+        <div className="flex w-full max-w-6xl justify-between px-6">
 
-                <div className="relative">
-                  <input className={`border-1 px-10 py-3 placeholder-blueGray-400 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring w-full ease-linear transition-all duration-150 ${!this.state.errorslogin["password"] ? " placeholder-gray-500" : "border-opacity-100 border border-red-500 "}`}
-                    id="password" name="password" placeholder="password" type="password" onChange={this.inputChange} />
-                  {this.state.errorslogin["password"] ?
-                    <div className="text-xs text-red-600 invalid-feedback">
-                      {this.state.errorslogin["password"]}
-                    </div>
-                    : null}
-                  {/* Icon password */}
-                  <span className="absolute text-gray-500 top-4 left-2 "><svg xmlns="http://www.w3.org/2000/svg" className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg></span>
-                </div>
-                <button className="bg-[#002D74] rounded text-white py-3 hover:scale-105 duration-300" type="button" onClick={this.loginSubmit}>Login</button>
-              </form>
+          {/* Left Section */}
+          <div className="w-1/2 flex items-center justify-center h-full">
+            <div className="w-full h-full max-w-md p-8 rounded-xl text-center">
+              <div className="flex items-center mb-6">
+                <img src={signupIcon} alt="Logo" className="w-12 h-12 mr-2" />
+                <h1 className="text-2xl font-bold text-blue-800">LMS DASHBOARD</h1>
+              </div>
+              <p className="text-lg text-black font-medium max-w-sm mx-auto">
+                Quick & Easy Online Accounting and Billing Software!
+              </p>
             </div>
           </div>
-        </section>
+
+          {/* Right Section */}
+          <div className="w-1/2 flex items-center justify-center">
+            <div className="w-full max-w-md p-8 rounded-xl bg-white shadow-lg">
+              <h2 className="text-2xl font-bold text-[#002D74] mb-6 text-center">Login</h2>
+
+              {/* Regular login form */}
+              <form className="space-y-5" onSubmit={this.loginSubmit}>
+                {/* Username */}
+                <div className="flex flex-col">
+                  <label className="text-sm font-medium mb-1">User Name</label>
+                  <input
+                    type="text"
+                    name="userName"
+                    placeholder="Enter Username"
+                    onChange={this.inputChange}
+                    className={`w-full px-4 py-2 border ${this.state.errorslogin["userName"] ? "border-red-500" : "border-gray-300"} rounded`}
+                  />
+                  {this.state.errorslogin["userName"] && (
+                    <span className="text-xs text-red-500">{this.state.errorslogin["userName"]}</span>
+                  )}
+                </div>
+
+                {/* Password */}
+                <div className="flex flex-col">
+                  <label className="text-sm font-medium mb-1">Password</label>
+                  <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter Password"
+                    onChange={this.inputChange}
+                    className={`w-full px-4 py-2 border ${this.state.errorslogin["password"] ? "border-red-500" : "border-gray-300"} rounded`}
+                  />
+                  {this.state.errorslogin["password"] && (
+                    <span className="text-xs text-red-500">{this.state.errorslogin["password"]}</span>
+                  )}
+                </div>
+
+                {/* Forgot Password */}
+                <div className="text-right text-sm text-blue-700 cursor-pointer hover:underline"
+                  onClick={() => this.onClickMenu('/forget-password')}>
+                  Forgot Password?
+                </div>
+
+                {/* Login Button */}
+                <button
+                  type="submit"
+                  className="w-full py-2 bg-[#002D74] text-white rounded hover:bg-blue-800 transition duration-300"
+                >
+                  Login
+                </button>
+              </form>
+
+              
+              {/* <div className="text-center mt-4 text-sm text-gray-600">
+                Sign In with Other Options
+              </div>
+
+              <div className="flex justify-center gap-4 mt-4">
+                <button
+                  className="border px-4 py-2 rounded flex items-center justify-center"
+                  onClick={this.handleGoogleLogin}
+                >
+                  <FcGoogle size={22} />
+                </button> */}
+{/* 
+                Other buttons inactive for now 
+                <button className="border px-4 py-2 rounded flex items-center justify-center">
+                  <FaApple size={22} />
+                </button>
+                <button className="border px-4 py-2 rounded flex items-center justify-center text-blue-600">
+                  <FaFacebookF size={22} />
+                </button>
+              </div> */}
+
+              {/* Signup */}
+              <div className="text-center mt-6">
+                <span className="text-sm text-gray-600">
+                  Don't have an account?{" "}
+                  <span
+                    className="text-blue-600 cursor-pointer hover:underline"
+                    onClick={() => this.onClickMenu('/signup')}
+                  >
+                    Sign Up
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    )
+    );
   }
 }
+
 function mapStateToProps(state) {
   const { loggingIn, user, otpSent } = state.authentication;
   const { users } = state;
@@ -114,7 +186,8 @@ function mapStateToProps(state) {
     loggingIn,
     otpSent,
     user,
-    users
+    users,
   };
 }
+
 export default connect(mapStateToProps)(Login);

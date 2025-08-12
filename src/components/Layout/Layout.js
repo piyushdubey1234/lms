@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
   Route,
   Switch,
@@ -17,6 +18,8 @@ import ActiveReminder from "../../pages/Reminder/ActiveReminder";
 import ChangePassword from "../../pages/ChangePassword";
 import ProfilePage from "../../pages/profile.js";
 import MessagesPage from "../../pages/MessagePage/MessagePage";
+import CustomerPage from "../../pages/customer/customer.js";
+import AddNewCustomer from "../../pages/customer/AddNewCustomer.js";
 
 
 function Layout(props) {
@@ -42,6 +45,10 @@ function Layout(props) {
                     <Route path="/app/moreDetails/:id" component={withRouter(moreDetails)} />
                      <Route path="/app/message" component={withRouter(MessagesPage)} />
                      <Route path="/app/profile" component={withRouter(ProfilePage)} />
+                     <Route path="/app/customer" component={withRouter(CustomerPage)} />
+                      <Route path="/app/newcustomer" component={withRouter(AddNewCustomer)} />
+                     
+
                   </Switch>
                 </div>
               </div>
